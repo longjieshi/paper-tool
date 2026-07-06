@@ -25,16 +25,21 @@ document.querySelectorAll("[data-faq]").forEach((button) => {
   });
 });
 
-document.querySelectorAll("[data-placeholder-action]").forEach((button) => {
-  button.addEventListener("click", () => {
-    const message = button.dataset.message || "购买渠道确定后替换为真实链接。";
+document.querySelectorAll("[data-copy-wechat]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    const wechatId = button.dataset.wechatId || "WECHAT_ID_PLACEHOLDER";
     const originalLabel = button.dataset.originalLabel || button.textContent;
     button.dataset.originalLabel = originalLabel;
-    button.setAttribute("aria-label", message);
-    button.textContent = message;
+
+    try {
+      await navigator.clipboard.writeText(wechatId);
+      button.textContent = "微信号已复制";
+    } catch {
+      button.textContent = `微信号：${wechatId}`;
+    }
+
     window.setTimeout(() => {
       button.textContent = originalLabel;
-      button.removeAttribute("aria-label");
     }, 2600);
   });
 });
